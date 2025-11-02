@@ -28,33 +28,74 @@ After deployment:
 - Privacy Policy: `https://yourdomain.com/index.html` or `https://yourdomain.com/`
 - Support: `https://yourdomain.com/support.html`
 
-## Deployment Options
+## Deployment Instructions
 
-### Option 1: GitHub Pages (Free)
+### Step 1: Push to GitHub
 
-1. Create a GitHub repository
-2. Upload these files
-3. Enable GitHub Pages in repository settings
-4. Your site will be at: `https://yourusername.github.io/repository-name/`
+The repository has been initialized and is ready to push. Follow these steps:
 
-### Option 2: Netlify (Free)
+1. **Create a new repository on GitHub:**
+   - Go to [github.com](https://github.com) and sign in
+   - Click the "+" icon in the top right and select "New repository"
+   - Name it (e.g., `sleepmax-website` or `sleepwebsite`)
+   - Choose Public or Private
+   - **DO NOT** initialize with README, .gitignore, or license (we already have these)
+   - Click "Create repository"
 
-1. Go to [netlify.com](https://netlify.com)
-2. Drag and drop the `sleepwebsite` folder
-3. Your site will be live instantly with a URL like: `https://random-name-123.netlify.app`
+2. **Push your code to GitHub:**
+   ```bash
+   # Add the remote repository (replace YOUR_USERNAME and REPO_NAME)
+   git remote add origin https://github.com/YOUR_USERNAME/REPO_NAME.git
+   
+   # Push to GitHub
+   git push -u origin main
+   ```
+   
+   Or if you prefer SSH:
+   ```bash
+   git remote add origin git@github.com:YOUR_USERNAME/REPO_NAME.git
+   git push -u origin main
+   ```
 
-### Option 3: Vercel (Free)
+### Step 2: Deploy to Vercel
 
-1. Go to [vercel.com](https://vercel.com)
-2. Import the folder
-3. Deploy with one click
+1. **Go to Vercel:**
+   - Visit [vercel.com](https://vercel.com)
+   - Sign in with your GitHub account (recommended for easy integration)
 
-### Option 4: Custom Domain
+2. **Import your GitHub repository:**
+   - Click "Add New..." → "Project"
+   - Select "Import Git Repository"
+   - Find and select your `sleepmax-website` repository
+   - Click "Import"
 
-Point your domain to any hosting service:
-- `sleepmax.app`
-- `sleepmax.com`
-- Or any domain you own
+3. **Configure deployment:**
+   - Framework Preset: **Other** (or leave as default)
+   - Root Directory: `./` (default)
+   - Build Command: Leave empty (static site)
+   - Output Directory: Leave empty or `./`
+   - Install Command: Leave empty
+
+4. **Deploy:**
+   - Click "Deploy"
+   - Vercel will automatically deploy your site
+   - You'll get a URL like: `https://your-repo-name.vercel.app`
+
+5. **Automatic deployments:**
+   - Any future pushes to the `main` branch will automatically trigger a new deployment
+   - Vercel will update your site automatically
+
+### Optional: Custom Domain
+
+1. In your Vercel project, go to Settings → Domains
+2. Add your custom domain (e.g., `sleepmax.app`)
+3. Follow Vercel's DNS configuration instructions
+4. Your site will be available on your custom domain
+
+### Other Deployment Options
+
+- **GitHub Pages:** Enable in repository Settings → Pages, select main branch
+- **Netlify:** Drag and drop the folder or connect your GitHub repo
 
 ## Testing Locally
 
